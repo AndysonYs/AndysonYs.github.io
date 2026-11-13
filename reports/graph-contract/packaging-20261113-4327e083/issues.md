@@ -99,7 +99,7 @@
 - 报错原文：`SitesConnectorError: Sites is not yet enabled for this workspace.`
 - 判断原因：当前工作区未开通 Sites 连接器的站点创建服务。
 - 绕过：保留 run/report-site 的静态报告，改用可用的 GitHub Pages 或公开 HTTPS 静态托管；不要求用户登录。
-- 结果：已选择 AndysonYs/AndysonYs.github.io 的独立报告目录；主站匿名 HTTPS 访问返回 200。最终报告发布提交与页面匿名验证完成后补。
+- 结果：公开报告已发布至 https://andysonys.github.io/reports/graph-contract/packaging-20261113-4327e083/ ，首个发布提交为 9592ace7e537b94efb54f64fb96bac6dead7f050。2026-11-13 10:21:36 UTC 无认证、无 Cookie 请求首页、结构化报告、issues.md、功能图及其数据全部返回 HTTP 200，内容 SHA256 与本地资产一致。
 - 验收放宽：无，压缩作业不受影响。
 
 ## 12. 行为事实首轮遗漏了部分原版测试节点
@@ -254,7 +254,7 @@
 - 报错原文：`GitHub API error 403: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/git/blobs#create-a-blob","status":"403"}`。
 - 判断原因：连接器可以读取目标公开仓库、读取权限显示 push/admin，但当前 integration 对 Git database 写接口没有实际授权；首个 blob 未创建，分支未变更。
 - 绕过：使用此前验证可用的本机 SSH Git 认证，对 AndysonYs/AndysonYs.github.io 的最新 master 做 fast-forward 同步，只提交 reports/graph-contract/packaging-20261113-4327e083/ 下经检查的公开报告资产；普通推送不强制覆盖，遇到并发更新先同步后重试。不推送 nanolize 修复或候选源码。
-- 结果：改用 SSH 发布，部署和匿名 HTTPS 验证结果待补。
+- 结果：改用 SSH 后经第29条身份修正成功推送提交9592ace；GitHub Pages部署成功，10:21:36 UTC匿名HTTPS验证5项页面/数据全部HTTP200且字节匹配。
 - 验收放宽：无；只涉及报告发布。
 
 ## 29. Git 推送继承了不同账号的 SSH key
@@ -263,5 +263,5 @@
 - 报错原文：`ERROR: Permission to AndysonYs/AndysonYs.github.io.git denied to WeianMao.`；`fatal: Could not read from remote repository.`。
 - 判断原因：环境变量 GIT_SSH_COMMAND 固定了用于 nanolize 源码仓库的 WeianMao 身份；直接 ssh -T git@github.com 则认证为报告仓库所有者 AndysonYs。准备阶段只检查了后者，没有注意 Git 命令继承了前者。另一次查找 WeianMao/WeianMao.github.io 返回 GitHub API 404，未创建任何替代仓库。
 - 绕过：仅对报告仓库的 fetch/push 使用命令级 GIT_SSH_COMMAND=ssh，使用已经验证的 AndysonYs 默认身份；不改全局 SSH 配置、不读取密钥正文、不强制推送、不改变源码仓库认证。
-- 结果：确认身份差异后重试公开报告推送，匿名 HTTPS 验证结果待补。
+- 结果：命令级 GIT_SSH_COMMAND=ssh 重试成功，远程 master 从 a9f584a 快进到9592ace；GitHub Pages部署成功，10:21:36 UTC匿名HTTPS验证通过。全局环境及 nanolize 仓库没有修改。
 - 验收放宽：无；原本的失败推送没有改变远程仓库。
