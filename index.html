@@ -508,6 +508,10 @@
         padding: 12% 10%;
       }
 
+      .paper-thumb.dark {
+        background: #05070a;
+      }
+
       .paper-card:hover .paper-thumb {
         transform: scale(1.03);
       }
@@ -1032,7 +1036,7 @@
             <h2>Biography</h2>
           </div>
           <p>Hello! I am a Research Scientist at NVIDIA Research, where I work with <a href="https://hanlab.mit.edu/songhan">Prof. Song Han</a>. My research centers on efficient generative models, with the goal of making them more scalable, practical, and accessible. I received my Ph.D. from The Hong Kong University of Science and Technology (Guangzhou), where I was advised by <a href="https://www.yingcong.me/">Prof. Yingcong Chen</a>. Before that, I earned my Bachelor's degree from the School of Computer Science and Engineering at Beihang University. I have also been fortunate to work closely with <a href="https://yukangchen.com/">Dr. Yukang Chen</a>.</p>
-          <p>Recently, my work has focused on the <a href="https://github.com/NVlabs/LongLive"><strong>LongLive</strong></a> series, which spans real-time interactive long video generation, NVFP4 training and inference infrastructure, retrieval-augmented long video generation, once-for-all distillation, and long-context world-action models for robotics.</p>
+          <p>Recently, my work has focused on the <a href="https://github.com/NVlabs/LongLive"><strong>LongLive</strong></a> series, which spans real-time interactive long video generation, NVFP4 training and inference infrastructure, retrieval-augmented long video generation, once-for-all distillation, asynchronous agentic memory, and long-context world-action models for robotics.</p>
         </section>
 
         <section class="section" id="news">
@@ -1040,6 +1044,9 @@
             <h2>News</h2>
           </div>
           <ul class="news-list">
+            <li><span class="news-date">2026.12</span><span><a href="https://nvlabs.github.io/LongLive/Long-WAM/"><strong>Long-WAM</strong></a> and <a href="https://nvlabs.github.io/LongLive/LongLive-Plug/"><strong>LongLive-Plug</strong></a> accepted to <strong>ICLR 2027</strong>.</span></li>
+            <li><span class="news-date">2026.12</span><span>Released <a href="https://nvlabs.github.io/nanolize/"><strong>nanolize</strong></a>: rewrite any repo into a nano one with the coding agent you already use.</span></li>
+            <li><span class="news-date">2026.11</span><span>Released <a href="https://nvlabs.github.io/LongLive/Agentic-LongLive/"><strong>Agentic LongLive</strong></a>, an asynchronous memory agent for real-time long video generation.</span></li>
             <li><span class="news-date">2026.10</span><span>Released <a href="https://nvlabs.github.io/LongLive/Long-WAM/"><strong>Long-WAM</strong></a>, which scales the context of world-action models, with real-robot deployment on YAM, Franka and Unitree G1.</span></li>
             <li><span class="news-date">2026.09</span><span>Released <a href="https://nvlabs.github.io/LongLive/LongLive-Plug/"><strong>LongLive-Plug</strong></a>: distill a capability once, then plug it into downstream video models.</span></li>
             <li><span class="news-date">2026.06</span><span>Released <a href="https://longlive-rag.github.io/"><strong>LongLive-RAG</strong></a>, a retrieval-augmented framework for long video generation.</span></li>
@@ -1064,10 +1071,28 @@
 
           <div class="paper-list">
             <article class="paper-card">
+              <a class="thumb-link" href="https://nvlabs.github.io/LongLive/Agentic-LongLive/"><img src="images/agentic-longlive-teaser.jpg" class="paper-thumb cover" alt="Agentic LongLive overview" loading="lazy"></a>
+              <div>
+                <h3 class="paper-title"><a href="https://nvlabs.github.io/LongLive/Agentic-LongLive/">Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation</a></h3>
+                <div class="badges"><span class="venue preprint">arXiv preprint, 2026</span></div>
+                <p class="authors">Shaoteng Liu, <strong>Shuai Yang</strong>, Wei Huang, Luozhou Wang, Song Han, Yukang Chen.</p>
+                <p class="summary">A real-time video generator paired with an LLM memory agent on separate GPUs: the video never waits while the agent reads prompts and keeps entity memory.</p>
+                <div class="links">
+                  <a href="https://arxiv.org/abs/2611.34907">Paper</a>
+                  <a href="https://nvlabs.github.io/LongLive/Agentic-LongLive/">Page</a>
+                  <a href="https://huggingface.co/Efficient-Large-Model/Agentic-LongLive-Planner-Qwen3-8B">Model</a>
+                  <a href="https://www.youtube.com/watch?v=czP61EBbaa4">Video</a>
+                  <a href="https://github.com/NVlabs/LongLive/tree/main/Agentic-LongLive">Code</a>
+                  <a class="star-link" href="https://github.com/NVlabs/LongLive" aria-label="LongLive GitHub stars"><img alt="GitHub stars" src="https://img.shields.io/github/stars/NVlabs/LongLive?style=social&amp;label=Stars"></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="paper-card">
               <a class="thumb-link" href="https://nvlabs.github.io/LongLive/Long-WAM/"><img src="images/long-wam-teaser.jpg" class="paper-thumb cover" alt="Long-WAM teaser" loading="lazy"></a>
               <div>
                 <h3 class="paper-title"><a href="https://nvlabs.github.io/LongLive/Long-WAM/">Long-WAM: Scaling the Context of World-Action Models</a></h3>
-                <div class="badges"><span class="venue preprint">arXiv preprint, 2026</span></div>
+                <div class="badges"><span class="venue">ICLR 2027</span></div>
                 <p class="authors">Wei Huang*, Bohan Zhang*, Chenzhi Liu, Isabella Liu, <strong>Shuai Yang</strong>, Weian Mao, Luozhou Wang, Yicheng Xiao, Weifeng Lin, Qixin Hu, Bryan Chu, Sifei Liu, Linxi Fan, Xiaojuan Qi, Song Han, Yukang Chen.</p>
                 <p class="summary">Long-context world-action models with streaming visual memory, deployed on YAM, Franka and Unitree G1.</p>
                 <div class="links">
@@ -1084,7 +1109,7 @@
               <a class="thumb-link" href="https://nvlabs.github.io/LongLive/LongLive-Plug/"><img src="images/longlive-plug-teaser.jpg" class="paper-thumb" alt="LongLive-Plug overview" loading="lazy"></a>
               <div>
                 <h3 class="paper-title"><a href="https://nvlabs.github.io/LongLive/LongLive-Plug/">LongLive-Plug: Once-for-All Distillation for Video Generation</a></h3>
-                <div class="badges"><span class="venue preprint">arXiv preprint, 2026</span></div>
+                <div class="badges"><span class="venue">ICLR 2027</span></div>
                 <p class="authors"><strong>Shuai Yang*</strong>, Luozhou Wang*, Wei Huang, ZhiFei Chen, Bohan Zhang, Xiao Fu, Qianli Ma, Chen-Hsuan Lin, Weian Mao, Bryan Chu, Song Han, Yukang Chen.</p>
                 <p class="summary">Distills CFG, few-step sampling and long-context correction into reusable LoRAs once per backbone, then plugs them into downstream models without retraining.</p>
                 <div class="links">
@@ -1154,6 +1179,24 @@
 
           <h3 class="group-title">Other Publications</h3>
           <div class="paper-list">
+            <article class="paper-card">
+              <a class="thumb-link" href="https://nvlabs.github.io/nanolize/"><img src="images/nanolize-teaser.jpg" class="paper-thumb dark" alt="nanolize: Code with Agents" loading="lazy"></a>
+              <div>
+                <h3 class="paper-title"><a href="https://nvlabs.github.io/nanolize/">Nanolize Code with Agents</a></h3>
+                <div class="badges"><span class="venue preprint">arXiv preprint, 2026</span></div>
+                <p class="authors">Yukang Chen, Weian Mao, Yi Ge, Tianhe Ren, Wei Huang, Bohan Zhang, <strong>Shuai Yang</strong>, Zhengqin Li, Shaoteng Liu, Zeming Li, Haotong Lin, Xihui Liu, Xiaojuan Qi, Song Han.</p>
+                <p class="summary">Rewrites any repository into a nano one while keeping the behaviors you want, driven by the coding agent you already use (Claude Code, Codex, Gemini and more).</p>
+                <div class="links">
+                  <a href="https://arxiv.org/abs/2612.10354">Paper</a>
+                  <a href="https://nvlabs.github.io/nanolize/">Page</a>
+                  <a href="https://nvlabs.github.io/nanolize/doc">Docs</a>
+                  <a href="https://youtu.be/xcmsp6PqqwI">Video</a>
+                  <a href="https://github.com/NVlabs/nanolize">Code</a>
+                  <a class="star-link" href="https://github.com/NVlabs/nanolize" aria-label="nanolize GitHub stars"><img alt="GitHub stars" src="https://img.shields.io/github/stars/NVlabs/nanolize?style=social"></a>
+                </div>
+              </div>
+            </article>
+
             <article class="paper-card">
               <a class="thumb-link" href="https://github.com/NVlabs/QeRL"><img src="images/QeRL-logo.png" class="paper-thumb" alt="QeRL teaser" loading="lazy"></a>
               <div>
@@ -1431,7 +1474,7 @@
         </div>
 
         <footer class="footer">
-          <p>&copy; Shuai Yang | Last updated: Oct. 2026</p>
+          <p>&copy; Shuai Yang | Last updated: Dec. 2026</p>
         </footer>
       </main>
     </div>
